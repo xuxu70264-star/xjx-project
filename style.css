@@ -1,0 +1,64 @@
+:root {
+    --neon-pink: #ff60b5;
+    --neon-yellow: #ffcf40;
+    --neon-cyan: #40e0d0;
+    --glass: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.15);
+}
+
+body {
+    background: radial-gradient(circle at top right, #2d1b4e, #1a1a40, #0a0a1a);
+    color: white; font-family: 'Quicksand', sans-serif;
+    margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden;
+}
+
+.main-wrapper {
+    display: flex; gap: 40px; padding: 40px; background: rgba(255,255,255,0.02);
+    backdrop-filter: blur(20px); border-radius: 40px; border: 1px solid var(--border);
+}
+
+/* 核心：网格容器必须是 relative 且尺寸固定 */
+.grid-container {
+    position: relative; width: 356px; height: 356px;
+    background: rgba(0, 0, 0, 0.3); border-radius: 24px; padding: 15px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5); border: 1px solid var(--border);
+}
+
+/* 核心：方块必须是 absolute，初始 top/left 为 15px (padding) */
+.tile {
+    position: absolute; top: 15px; left: 15px;
+    width: 80px; height: 80px; border-radius: 18px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: bold; z-index: 2;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 0 15px rgba(255,255,255,0.2), 0 8px 20px rgba(0,0,0,0.3);
+    will-change: transform;
+}
+
+/* 挤压动画 */
+@keyframes squish {
+    0% { transform: translate3d(var(--tx), var(--ty), 0) scale(1); }
+    50% { transform: translate3d(var(--tx), var(--ty), 0) scale(1.15); }
+    100% { transform: translate3d(var(--tx), var(--ty), 0) scale(1); }
+}
+.tile-merged { animation: squish 0.2s ease-out; }
+
+/* 出现动画 */
+@keyframes appear {
+    0% { opacity: 0; transform: translate3d(var(--tx), var(--ty), 0) scale(0); }
+    100% { opacity: 1; transform: translate3d(var(--tx), var(--ty), 0) scale(1); }
+}
+.tile-new { animation: appear 0.2s ease-out; }
+
+/* 右侧面板样式 */
+.controls-panel { width: 280px; display: flex; flex-direction: column; gap: 20px; }
+.title-area { font-size: 1.8rem; color: var(--neon-pink); font-weight: bold; }
+.score-row { display: flex; gap: 10px; }
+.score-box { flex: 1; background: var(--glass); border: 1px solid var(--border); border-radius: 15px; padding: 10px; text-align: center; }
+.score-label { font-size: 0.7rem; color: var(--neon-yellow); margin-bottom: 4px; }
+.score-value { font-size: 1.4rem; font-weight: bold; }
+.btn-main { background: var(--neon-pink); border: none; color: white; padding: 15px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+.skill-group { display: flex; flex-direction: column; gap: 10px; }
+.btn-skill { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: white; padding: 12px; border-radius: 10px; cursor: pointer; }
+.skill-active { border-color: var(--neon-cyan); background: rgba(64, 224, 208, 0.2); box-shadow: 0 0 15px var(--neon-cyan); }
+.hint { font-size: 0.8rem; opacity: 0.5; text-align: center; }

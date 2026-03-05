@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Fuzzy 2048 - Final Stable</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- 左侧：游戏网格 -->
+        <div class="grid-container" id="game-grid"></div>
+
+        <!-- 右侧：控制面板 -->
+        <div class="controls-panel">
+            <div class="title-area">🐾 Fuzzy 2048</div>
+            <div class="score-row">
+                <div class="score-box">
+                    <div class="score-label">Score</div>
+                    <div class="score-value" id="current-score">0</div>
+                </div>
+                <div class="score-box">
+                    <div class="score-label">Best</div>
+                    <div class="score-value" id="best-score">0</div>
+                </div>
+            </div>
+            <button class="btn-main" id="btn-new-game">✨ New Game</button>
+            <div class="skill-group">
+                <button class="btn-skill" id="btn-destroy"><span>🔨</span> Destroy Tile</button>
+                <button class="btn-skill" id="btn-swap"><span>🔄</span> Swap Positions</button>
+            </div>
+            <p class="hint">Use Arrow Keys to slide<br>Skills: Click button then click tile</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
